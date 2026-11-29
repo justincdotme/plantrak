@@ -1,0 +1,16 @@
+{
+  "asOfLabel": "December 31, 2025",
+  "providers": [
+    { "slug": "vzw",  "displayName": "Verizon",  "providerId": 131425, "hue": 25,  "dataDir": "vzw"  },
+    { "slug": "att",  "displayName": "AT&T",     "providerId": 130077, "hue": 250, "dataDir": "att"  },
+    { "slug": "tmob", "displayName": "T-Mobile", "providerId": 130403, "hue": 340, "dataDir": "tmob" }
+  ],
+  "mvnos": [
+    { "slug": "visible",  "displayName": "Visible",   "host": "vzw"  },
+    { "slug": "cricket",  "displayName": "Cricket",   "host": "att"  },
+    { "slug": "mint",     "displayName": "Mint",      "host": "tmob" },
+    { "slug": "metro",    "displayName": "Metro",     "host": "tmob" },
+    { "slug": "googlefi", "displayName": "Google Fi", "host": "tmob" }
+  ],
+  "palette": [70, 130, 190, 300, 10]
+}

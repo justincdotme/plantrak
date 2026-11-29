@@ -1,0 +1,19 @@
+:80 {
+	@compressible {
+		not path *.pmtiles
+	}
+	encode @compressible zstd gzip
+
+	root * /srv
+
+	# Pipeline artifacts must 404 when they are absent. Letting them fall through to the SPA
+	# rewrite would answer a missing coverage.meta.json with index.html and a 200.
+	handle /data/* {
+		file_server
+	}
+
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

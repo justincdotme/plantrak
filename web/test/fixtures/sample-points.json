@@ -1,0 +1,98 @@
+{
+  "line": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        -119.0,
+        39.0
+      ],
+      [
+        -118.9,
+        39.0
+      ]
+    ]
+  },
+  "footprint": [
+    -119.3,
+    38.8,
+    -118.6,
+    39.2
+  ],
+  "points": [
+    {
+      "name": "tier4",
+      "lon": -118.96849664328323,
+      "lat": 38.99323292783924,
+      "expect": {
+        "alpha": {
+          "vehicle": 4,
+          "outdoor": 4
+        },
+        "beta": {
+          "vehicle": 1,
+          "outdoor": 1
+        }
+      }
+    },
+    {
+      "name": "tier3",
+      "lon": -118.91779693113425,
+      "lat": 38.99248329902392,
+      "expect": {
+        "alpha": {
+          "vehicle": 0,
+          "outdoor": 3
+        },
+        "beta": {
+          "vehicle": 1,
+          "outdoor": 1
+        }
+      }
+    },
+    {
+      "name": "hole",
+      "lon": -118.95054991632227,
+      "lat": 38.99889138559787,
+      "expect": {
+        "alpha": {
+          "vehicle": 0,
+          "outdoor": 0
+        },
+        "beta": {
+          "vehicle": 0,
+          "outdoor": 1
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "lon": -119.25,
+      "lat": 38.85,
+      "expect": {
+        "alpha": {
+          "vehicle": 0,
+          "outdoor": 0
+        },
+        "beta": {
+          "vehicle": 0,
+          "outdoor": 0
+        }
+      }
+    },
+    {
+      "name": "outside",
+      "lon": -118.5,
+      "lat": 39.0,
+      "expect": {
+        "alpha": {
+          "vehicle": null,
+          "outdoor": null
+        },
+        "beta": {
+          "vehicle": null,
+          "outdoor": null
+        }
+      }
+    }
+  ]
+}

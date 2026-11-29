@@ -1,0 +1,52 @@
+{
+  "asOf": "2025-12-31",
+  "asOfLabel": "December 31, 2025",
+  "vintageCode": "D25",
+  "published": "2026-08-04",
+  "providers": [
+    {
+      "slug": "alpha",
+      "displayName": "Alpha",
+      "providerId": 1,
+      "hue": 200,
+      "tiersPresent": [
+        3,
+        4
+      ]
+    },
+    {
+      "slug": "beta",
+      "displayName": "Beta",
+      "providerId": 2,
+      "hue": 20,
+      "tiersPresent": [
+        1
+      ]
+    }
+  ],
+  "mvnos": [],
+  "states": [
+    "32"
+  ],
+  "tiers": {
+    "5": "5G-NR \u226535/3 Mbps",
+    "4": "5G-NR \u22657/1 Mbps",
+    "3": "4G LTE \u22655/1 Mbps",
+    "2": "3G data",
+    "1": "Voice/text only",
+    "0": "No coverage"
+  },
+  "tiersUnavailable": [
+    2,
+    5
+  ],
+  "environments": [
+    "vehicle",
+    "outdoor"
+  ],
+  "analysisZoom": 12,
+  "minZoom": 4,
+  "maxZoom": 12,
+  "layerName": "coverage",
+  "archiveBytes": 3972
+}

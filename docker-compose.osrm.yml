@@ -1,0 +1,32 @@
+services:
+  # Run once: docker compose -f docker-compose.osrm.yml --profile prepare run --rm osrm-prepare
+  osrm-prepare:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    profiles: ["prepare"]
+    volumes:
+      - ./osrm-data:/data
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "set -e &&
+       osrm-extract   -p /opt/car.lua /data/${OSRM_EXTRACT:-us-west-latest}.osm.pbf &&
+       osrm-partition /data/${OSRM_EXTRACT:-us-west-latest}.osrm &&
+       osrm-customize /data/${OSRM_EXTRACT:-us-west-latest}.osrm"
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    volumes:
+      - ./osrm-data:/data
+    ports:
+      - "5000:5000"
+    # MLD is mandatory here: osrm-routed defaults to CH, which does not compute alternatives.
+    command: >
+      osrm-routed --algorithm mld
+                  --max-viaroute-size 100
+                  --max-alternatives 3
+                  /data/${OSRM_EXTRACT:-us-west-latest}.osrm
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- 'http://localhost:5000/nearest/v1/driving/-119.8,39.5' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

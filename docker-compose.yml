@@ -1,0 +1,10 @@
+services:
+  static:
+    image: caddy:latest
+    container_name: plantrak-static
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    volumes:
+      - ./Caddyfile.static:/etc/caddy/Caddyfile:ro
+      - ./web/dist:/srv:ro

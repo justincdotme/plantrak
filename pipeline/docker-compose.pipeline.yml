@@ -1,0 +1,11 @@
+services:
+  pipeline:
+    build:
+      context: ..
+      dockerfile: pipeline/Dockerfile
+    image: coverage-route-pipeline:latest
+    volumes:
+      - ..:/work
+    working_dir: /work
+    shm_size: 2gb
+    init: true

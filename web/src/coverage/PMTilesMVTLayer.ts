@@ -4,7 +4,7 @@ import { MVTWorkerLoader } from '@loaders.gl/mvt';
 import type { PMTiles } from 'pmtiles';
 import { getArchive, type ArchiveHeader, getArchiveHeader } from './archive.ts';
 
-/** beforeId comes from @deck.gl/mapbox and maskId from MaskExtension; neither is in MVTLayer's
+/** beforeId comes from @deck.gl/maplibre and maskId from MaskExtension; neither is in MVTLayer's
  * own prop type, so they are declared here. */
 type ExtraProps = { archive: PMTiles; beforeId?: string; maskId?: string };
 

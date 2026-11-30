@@ -1,5 +1,5 @@
 import type { Layer } from '@deck.gl/core';
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import buffer from '@turf/buffer';

@@ -1,12 +1,17 @@
-import { MapboxOverlay } from '@deck.gl/mapbox';
+import { MapLibreOverlay } from '@deck.gl/maplibre';
 import type { Layer } from '@deck.gl/core';
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef, useState } from 'react';
 
 import { env } from '../config/env';
 import { registerPmtilesProtocol } from './pmtilesProtocol';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+// MapLibre resolves its worker relative to its own module, a path that no longer exists once
+// the bundler inlines that module, so basemap tiles would never parse.
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 export interface MapReady {
   map: maplibregl.Map;
@@ -24,7 +29,7 @@ interface Props {
 
 export function MapView({ layers, initialCenter, initialZoom, onReady, onMoveEnd }: Props) {
   const container = useRef<HTMLDivElement>(null);
-  const overlay = useRef<MapboxOverlay | null>(null);
+  const overlay = useRef<MapLibreOverlay | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -55,7 +60,7 @@ export function MapView({ layers, initialCenter, initialZoom, onReady, onMoveEnd
     map.once('style.load', () => {
       if (disposed) return;
       const beforeId = map.getStyle().layers?.find((l) => l.type === 'symbol')?.id;
-      const deck = new MapboxOverlay({ interleaved: true, layers: [] });
+      const deck = new MapLibreOverlay({ interleaved: true, layers: [] });
       map.addControl(deck);
       overlay.current = deck;
       setReady(true);

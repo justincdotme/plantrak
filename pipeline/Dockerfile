@@ -25,7 +25,7 @@ RUN curl -sSLf "https://github.com/protomaps/go-pmtiles/releases/download/v${PMT
 
 RUN pip install --no-cache-dir \
       "h3==4.5.0" "pyarrow==25.0.1" "shapely==2.1.2" "numpy>=2.5,<3" "pyogrio==0.13.0" \
-      "pytest==8.4.2" "ruff==0.16.3"
+      "pytest==9.0.3" "ruff==0.16.3"
 
 # The repo is bind-mounted at /work, so the package is imported from the mount rather than
 # installed. Keeps edit-run cycles free of image rebuilds.

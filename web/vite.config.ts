@@ -4,6 +4,11 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    // MapLibre and deck.gl are needed for first paint, so splitting them out would not shrink
+    // what the page loads.
+    chunkSizeWarningLimit: 3000,
+  },
   resolve: {
     alias: {
       '@config': path.resolve(import.meta.dirname, '..', 'config'),

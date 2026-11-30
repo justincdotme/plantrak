@@ -113,8 +113,9 @@ Mobile voice H3 table (`MobileVoice`): the same minus `technology`, `mindown`, `
 | GeoPackages are read with stdlib `sqlite3`, not geopandas or pyogrio | `h3_res9_id` makes `geom` redundant, so attribute-only reads skip the whole GDAL stack over 22 GB. Deviates from `PROMPT.md` §4's library list. `shapely` is still used for the footprint |
 | No `h3ronpy` | Last release Nov 2024, 2026 commits are Dependabot only. The partitioned dissolve keeps pure `h3` memory bounded |
 | Dissolve is partitioned by H3 res-3 parent | About 120 partitions across the region, at most ~117k cells each. Bounds memory, parallelizes, keeps the feature count near 2,900. Sorting by uint64 cell already groups a parent's children contiguously |
-| `maplibre-gl` pinned to 5.24.0, not 6.x | `@deck.gl/mapbox@9.3.10` reads the private `map.transform` that MapLibre 6 removed. deck.gl issue #10501 confirms v6 cannot run; `@deck.gl/maplibre` is unreleased |
-| `typescript` pinned to 6.0.3, not 7.0.2 | `typescript-eslint@8.67.0` peer range is `>=4.8.4 <6.1.0`. TS 7 is the Go port with no lint support yet |
+| `maplibre-gl` 6.x with `@deck.gl/maplibre` | 5.x carried an XSS advisory. `@deck.gl/mapbox` cannot drive MapLibre 6, so the overlay is `MapLibreOverlay` from `@deck.gl/maplibre`. MapLibre 6 locates its worker relative to its own module, which breaks once bundled, so `MapView.tsx` calls `setWorkerUrl` with a vite `?url` import or the basemap never renders |
+| npm `overrides` for `fflate` and `image-size` | `@luma.gl/gltf` and `@loaders.gl/compression` pin vulnerable versions. `image-size` only reaches the Node-only `texture-compressor` CLI, which the browser never runs. `npm audit`'s suggested fix downgrades deck.gl; do not apply it |
+| `typescript` pinned to 6.0.3, not 7.0.2 | `typescript-eslint@8.74.0` peer range is `>=4.8.4 <6.1.0`. TS 7 is the Go port with no lint support yet |
 | `-pn` replaces `--detect-shared-borders` | Upstream marks `--detect-shared-borders` DEPRECATED. Deviates from `PROMPT.md` §4 |
 | Analysis zoom = maxzoom = 12, built with `-pS` | `-pS` leaves maxzoom geometry unsimplified, so point-in-polygon is exact to the MVT integer grid, about 2.4 m at z12 against ~174 m hex edges |
 | Tile attributes are `{provider, env, tier}` | Packing both environments into one feature set would shrink the archive by roughly 30%, but `PROMPT.md` §4 is explicit |
@@ -295,7 +296,7 @@ web/
     coverage/PMTilesMVTLayer.ts  MVTLayer subclass reading from PMTiles archive
     coverage/tileLookup.ts    tile fetch/cache, MVT decode, tile-local point-in-polygon
     map/pmtilesProtocol.ts    PMTiles protocol registration (isolated from MapLibre for testability)
-    map/MapView.tsx           MapLibre map + MapboxOverlay lifecycle
+    map/MapView.tsx           MapLibre map + MapLibreOverlay lifecycle
     map/coverageLayers.ts     coverage layer factory with corridor MaskExtension
     map/routeLayers.ts        route lines, markers, drag-to-reroute
     map/useDragToReroute.ts   drag interaction hook
@@ -359,7 +360,7 @@ npm run lint         # eslint .
       `summary.py` prints the manifest and coverage statistics, and `score_route.py` scores a route
       from the command line.
 - [x] **Phase 2 - map.** `web/src/map/MapView.tsx` renders the MapLibre map with a deck.gl
-      `MapboxOverlay` in interleaved mode. `PMTilesMVTLayer.ts` reads tiles from the PMTiles
+      `MapLibreOverlay` in interleaved mode. `PMTilesMVTLayer.ts` reads tiles from the PMTiles
       archive. `coverageLayers.ts` builds per-provider coverage layers with corridor masking.
       `RouteBuilder.tsx` and `WaypointRow.tsx` handle waypoint entry with Photon geocoding.
       `osrm.ts` routes against OSRM with a 1 req/s throttle and supports alternatives for

@@ -1,6 +1,6 @@
 import nearestPointOnLine from '@turf/nearest-point-on-line';
 import { lineString, point } from '@turf/helpers';
-import type maplibregl from 'maplibre-gl';
+import type * as maplibregl from 'maplibre-gl';
 import { useEffect, useRef } from 'react';
 
 import type { RouteResult } from '../routing/types';
@@ -36,7 +36,7 @@ function legIndexAt(route: RouteResult, kmAlong: number): number {
 
 /**
  * Google-style rerouting: press on the selected route line and drop elsewhere to add a via.
- * MapboxOverlay does not forward drag events to deck layers, so this listens to MapLibre directly.
+ * MapLibreOverlay does not forward drag events to deck layers, so this listens to MapLibre directly.
  */
 export function useDragToReroute(
   map: maplibregl.Map | null,
